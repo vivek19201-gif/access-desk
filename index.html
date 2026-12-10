@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access Desk</title>
+<meta name="claude:search" content="A three-page portfolio site built around an interactive operations console concept for getting approved customers to usable access. Visitors browse an access journey map, open sample stuck cases to see records reconciled and escalations planned, view a before and after chart, and read a support playbook with AI review rules. Clean black and white product style, like a product operations case study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm and precise, a product operations case study in a clean black and white product style
+   IDEA the page behaves like an access operations console for a gated program
+   PICTURE the access journey as stage meters with a detail panel, then a working case desk
+   COLOUR and TYPE white or black ground, near-black ink, grey surfaces, amber and red only for status. Inter stands in for a neutral grotesk
+   LAYOUT one 1120px column. Nav, hero and journey, case desk, fix, playbook, about, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0d0d0d,#ececec);--mut:light-dark(#5d5d5d,#a3a3a3);--soft:light-dark(#f4f4f4,#171717);--soft2:light-dark(#ebebeb,#222);--line:light-dark(#e3e3e3,#2b2b2b);--warn:light-dark(#9a5b00,#f0b13a);--bad:light-dark(#c4320a,#ff7a59)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,64px);line-height:1.04}h2{font-size:clamp(28px,4vw,40px);line-height:1.1}h3{font-size:19px;line-height:1.3;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}ol,ul{margin:0;padding-left:1.2em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,104px) 0}
+.mut{color:var(--mut)}.small{font-size:14px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font:500 15px Inter,"Helvetica Neue",Arial,sans-serif;border:1px solid var(--ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn[disabled]{opacity:.45;cursor:default}
+.card{background:var(--soft);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.proof{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);display:flex;gap:18px;font-size:15px;line-height:1.5}.proof b{font-weight:600;flex:none;width:96px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{font-weight:500;color:var(--mut);text-align:left;font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line)}td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}.proof{flex-direction:column;gap:4px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.nav{border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:600;text-decoration:none;letter-spacing:-.01em;font-size:17px}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.links a{flex:none;padding:10px 12px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--mut)}.links a:hover{background:var(--soft);color:var(--ink)}.links a[aria-current=page]{background:var(--soft);color:var(--ink);font-weight:500}
+@media(max-width:600px){.navin{padding-block:6px}.links{width:100%;margin-inline:-8px}.links a{padding:10px 8px;font-size:15px}}
+</style>
+<header class="nav"><div class="wrap navin">
+<a href="#top" class="brand">Access Desk</a>
+<nav class="links" aria-label="Sections"><a href="#overview">Overview</a><a href="#desk">Case desk</a><a href="#fix">Fix and scale</a></nav>
+</div></header>
+
+<style>
+.hero{padding-bottom:clamp(36px,5vw,56px)}
+.hi{font-size:clamp(18px,2vw,21px);color:var(--mut);margin-bottom:18px}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;color:var(--mut);max-width:640px;margin-top:22px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center}
+.prev{background:var(--soft);border-radius:24px;padding:24px;display:grid;gap:12px}
+.prev .ph{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.prev .ph b{font-weight:500;font-size:18px;letter-spacing:-.01em}
+.prev .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.prev .bl{background:var(--bg);border-radius:14px;padding:14px 16px;font-size:15px}
+.prev .bl span{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.prev{display:none}}
+</style>
+<section class="band hero" id="top" data-page="overview"><div class="wrap hgrid"><div>
+<p class="hi">Hi, I'm Vivek.</p>
+<h1>From approved to actually working.</h1>
+<p class="lede">A working concept for running a trusted access program. Customers reach usable access with fewer avoidable delays, and every decision stays accurate.</p>
+<div class="ctas"><a class="btn" href="#desk">Open the case desk</a><a class="btn ghost" href="#about">About me</a></div>
+</div>
+<a class="prev" href="#desk" style="text-decoration:none;color:inherit" aria-label="Preview of a case in the case desk">
+<div class="ph"><b>Approved, still blocked</b><span class="small">Harbor Labs</span></div>
+<div><div class="row"><span>Approval</span><span class="pill ok">OK</span></div><div class="row"><span>Verification</span><span class="pill ok">OK</span></div><div class="row"><span>Account</span><span class="pill ok">OK</span></div><div class="row"><span>Workspace</span><span class="pill ok">OK</span></div><div class="row"><span>Provisioning</span><span class="pill block">Blocked</span></div></div>
+<div class="bl"><span>The blocker</span>Setup, not approval. The right project was never switched on.</div>
+<p class="small">Sample case. Open the desk to see how it closes.</p>
+</a>
+</div></section>
+
+<style>
+.jhead{display:grid;gap:12px;margin-bottom:28px;max-width:720px}
+.jgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.stages{display:grid;gap:4px}
+.stage{display:grid;grid-template-columns:22px minmax(0,1fr) 44px;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 14px;border:0;border-radius:14px;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.stage:hover{background:var(--soft)}.stage[aria-pressed=true]{background:var(--soft)}
+.stage .i{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.stage .nm{font-size:16px;display:block;line-height:1.3}
+.meter{display:block;height:6px;border-radius:3px;background:var(--soft2);margin-top:6px;overflow:hidden}.meter span{display:block;height:100%;background:var(--ink);border-radius:3px;transition:width .6s ease}
+.stage .pc{text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+.sdetail{min-height:100%;display:grid;gap:18px;align-content:start}.sdetail .k{font-size:13px;color:var(--mut);margin-bottom:4px}
+.sdetail .big{font-size:44px;letter-spacing:-.03em;line-height:1;font-weight:500}
+.note{margin-top:14px}.sub{margin-top:52px;margin-bottom:6px}
+.ptable{margin-top:18px}.ptable tr.top td:first-child{font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--ink);color:var(--bg);margin-left:6px;vertical-align:2px;white-space:nowrap}
+@media(max-width:820px){.jgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="journey" class="band" style="padding-top:0" data-page="overview"><div class="wrap">
+<div class="card" style="padding:clamp(20px,3.5vw,40px)">
+<div class="jhead"><h2>Where customers get stuck</h2><p class="mut">Eight stages, from application to later changes. Each bar is that stage's share of support contacts. Tap a stage.</p></div>
+<div class="jgrid"><div class="stages" id="stages"></div><div class="card sdetail" id="sdetail" aria-live="polite" style="background:var(--bg)"></div></div>
+<p class="small note">Stages and stuck points draw on public help pages and community posts. The shares are illustrative.</p>
+</div>
+<h3 class="sub">What I'd fix first</h3>
+<p class="mut" style="font-size:15px">Score is impact times risk, divided by effort. Each is rated 1 to 5.</p>
+<table class="stack ptable"><thead><tr><th>Fix</th><th>Stage</th><th class="n">Impact</th><th class="n">Risk if left</th><th class="n">Effort</th><th class="n">Score</th></tr></thead><tbody id="prio"></tbody></table>
+<div class="proof"><b>Done before</b><span>Built the certification function for Alexa's Netherlands and Belgium launch from scratch. Moved 5,000+ third-party skills onto Alexa+ across 10+ locales in 6 months.</span></div>
+</div></section>
+
+<style>
+.nextp{padding:0 0 clamp(56px,8vw,96px)}
+.nextl{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:clamp(20px,3vw,32px);border-radius:20px;background:var(--soft);text-decoration:none}
+.nextl:hover{background:var(--soft2)}.nextl .pg{font-size:13px;color:var(--mut)}.nextl b{display:block;font-weight:500;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.15;margin:4px 0}.nextl .d{font-size:15px;color:var(--mut)}
+.nextl .arr{flex:none;width:48px;height:48px;border-radius:999px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:22px}
+[hidden]{display:none!important}
+</style>
+<section class="nextp" data-page="overview"><div class="wrap"><a class="nextl" href="#desk"><span><span class="pg">Page 2 of 3</span><b>The case desk</b><span class="d">Six stuck cases, worked through from records to a confirmed fix.</span></span><span class="arr" aria-hidden="true">→</span></a></div></section>
+
+<style>
+.cases{padding-top:clamp(40px,6vw,72px)}
+.desk{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;margin-top:32px;align-items:start}
+.clist{display:grid;gap:6px}
+.cbtn{display:grid;gap:2px;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.cbtn:hover{border-color:var(--mut)}.cbtn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cbtn .t{font-size:15px;font-weight:500;line-height:1.3}.cbtn .c{font-size:13px;opacity:.72}
+.cbtn .st{font-size:12px;opacity:.72;margin-top:4px}
+.cview{display:grid;gap:14px}
+.chead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.chead h3{font-size:24px;letter-spacing:-.02em}
+.meta{font-size:14px;color:var(--mut);margin-top:4px}
+.status{font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--soft2);white-space:nowrap}.status.done{background:var(--ink);color:var(--bg)}
+.recs{display:grid}.rec{display:grid;grid-template-columns:110px 84px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;align-items:baseline}
+.rec .rn{font-weight:500}
+.pill{font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;border:1px solid currentColor;justify-self:start;white-space:nowrap}
+.pill.ok{color:var(--mut)}.pill.check{color:var(--warn)}.pill.block{color:var(--bad)}.pill.wait,.pill.na{color:var(--mut);border-style:dashed}
+.blocker{font-size:19px;line-height:1.4;letter-spacing:-.01em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--bg);border-radius:16px;padding:18px}.box .k{font-size:13px;color:var(--mut);margin-bottom:6px}
+.risk{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft2);margin-left:6px}
+.risk.high{background:var(--ink);color:var(--bg)}
+dl.esc{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 16px;margin:0;font-size:15px}dl.esc dt{color:var(--mut)}dl.esc dd{margin:0}
+.reply{background:var(--bg);border-radius:16px;padding:18px;font-size:15px;line-height:1.6}
+.reply.none{color:var(--mut);font-style:italic}
+.racts{display:flex;gap:10px;flex-wrap:wrap}
+.sample{margin-top:10px}
+@media(max-width:820px){.desk{grid-template-columns:minmax(0,1fr)}.clist{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:4px}.cbtn{flex:0 0 220px;scroll-snap-align:start}}
+@media(max-width:600px){.rec{grid-template-columns:auto 1fr;gap:4px 10px}.rec .rt{grid-column:1/-1;color:var(--mut)}.two{grid-template-columns:minmax(0,1fr)}dl.esc{grid-template-columns:minmax(0,1fr);gap:2px}dl.esc dd{margin-bottom:10px}}
+</style>
+<section id="cases" class="band cases" data-page="desk"><div class="wrap">
+<div class="jhead"><h2>The case desk</h2><p class="mut">Pick a stuck case. The desk lines up five records, finds the blocker, and plans the escalation. A case only closes when the customer confirms access works.</p></div>
+<p class="small sample">Sample cases. All names and details are made up.</p>
+<div class="desk"><div class="clist" id="clist" role="list"></div><div class="card cview" id="cview" aria-live="polite"></div></div>
+<div class="proof"><b>Done before</b><span>Ran the 12-person Alexa Skill Certification team for MENA, reviewing third-party skills against policy. Built LLM monitoring for Alexa+ that caught 56 launch blockers, then drove each to resolution before launch.</span></div>
+</div></section>
+
+<section class="nextp" data-page="desk"><div class="wrap"><a class="nextl" href="#fix"><span><span class="pg">Page 3 of 3</span><b>Fix and scale</b><span class="d">One pattern turned into a fix, a playbook and rules for AI. Then a bit about me.</span></span><span class="arr" aria-hidden="true">→</span></a></div></section>
+
+<style>
+.fix{padding-top:clamp(40px,6vw,72px)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:32px}
+.fgrid h3{margin-bottom:10px}.fgrid ol li{margin-bottom:8px;font-size:16px}
+.pat{font-size:56px;letter-spacing:-.03em;font-weight:500;line-height:1}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.kpi{background:var(--soft);border-radius:16px;padding:16px}.kpi .k{font-size:13px;color:var(--mut);line-height:1.35;min-height:2.7em}
+.kpi .v{font-size:28px;letter-spacing:-.02em;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:6px}.kpi .v s{color:var(--mut);font-size:18px;text-decoration:none;margin-right:6px}
+.chartc{margin-top:16px}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin:10px 0 4px}.legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--ink);vertical-align:middle;margin-right:8px}.legend i.d{border-top:2px dashed var(--mut)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig .gl{stroke:var(--line);stroke-width:1}.fig .tx{fill:var(--mut);font:12px Inter,"Helvetica Neue",Arial,sans-serif}
+.fig .ua{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.fig .tc{fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:5 5}
+.fig .dot{fill:var(--ink)}.fig .mk{stroke:var(--ink);stroke-width:1;stroke-dasharray:3 4}.fig .mt{fill:var(--ink);font:500 12px Inter,"Helvetica Neue",Arial,sans-serif}
+.takeaway{font-size:19px;letter-spacing:-.01em;line-height:1.4;margin-top:6px}
+@media(max-width:820px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:240px}.pat{font-size:44px}}
+</style>
+<section id="fix-top" class="band fix" data-page="fix"><div class="wrap">
+<div class="jhead"><h2>From pattern to fix</h2><p class="mut">Cases point to one pattern. I write it up for Product and Engineering, help test the fix, and measure what changed.</p></div>
+<div class="fgrid">
+<div class="card">
+<p class="pat">27%</p>
+<p style="margin-top:8px">of contacts say the same thing. Approved, but still not working.</p>
+<h3 style="margin-top:26px">The problem</h3>
+<p class="mut" style="font-size:16px">Customers get approved, but nobody switches on access for the right project or workspace. They write in, we explain setup, and they write in again.</p>
+<h3 style="margin-top:26px">Requirements</h3>
+<ol><li>After approval, check setup automatically every day for 7 days.</li><li>If setup is missing, email the org owner the exact steps.</li><li>Show the customer one status line naming the pending step and its owner.</li><li>Log the first working request as the success event.</li></ol>
+<h3 style="margin-top:26px">How we test it</h3>
+<p class="mut" style="font-size:16px">Pilot on half of new approvals for 4 weeks and compare with the other half.</p>
+</div>
+<div>
+<h3>What changed</h3>
+<p class="small">Illustrative results from the pilot design. Before, then after.</p>
+<div class="kpis" id="kpis"></div>
+<div class="card chartc">
+<p class="takeaway">Tickets were already closing fast. Customers just weren't getting in.</p>
+<div class="legend"><span><i></i>Days to usable access</span><span><i class="d"></i>Days to close the ticket</span></div>
+<div class="fig" id="fig" role="img" aria-label="Line chart over 8 weeks. Days to usable access falls from about 6.5 to 2.1 after the fix ships in week 5, while days to close the ticket stays near 1."><svg id="chart"></svg></div>
+</div>
+</div>
+</div>
+<div class="proof"><b>Done before</b><span>Redesigned Alexa Voice Services validation with engineering and automated testing, cutting handling time 82%, or 1,040 hours a year, at 100% precision. Smart Audits made certification audits 30% more efficient without losing accuracy.</span></div>
+</div></section>
+
+<style>
+.pb{border-top:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:32px}
+.pgrid h3{margin-bottom:12px}.pgrid ol li,.pgrid ul li{margin-bottom:8px;font-size:16px}
+.checks{list-style:none;padding:0}.checks li{padding-left:28px;position:relative}.checks li::before{content:"";position:absolute;left:0;top:.35em;width:14px;height:14px;border:1.5px solid var(--ink);border-radius:4px}
+.ai{margin-top:16px}.ai td:first-child{font-weight:500;white-space:nowrap}
+.fall{margin-top:14px;font-size:15px}
+@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="playbook" class="band pb" data-page="fix"><div class="wrap">
+<div class="jhead"><h2>Making it repeatable</h2><p class="mut">A fix only lasts if frontline and outsourced teams can run it without me. So every pattern gets a playbook, a quality check and clear rules for the AI helper.</p></div>
+<div class="pgrid">
+<div class="card">
+<h3>Playbook. Approved but not working</h3>
+<ol><li>Confirm the approval is active, and for which tier.</li><li>Check which project or workspace the requests come from.</li><li>Compare the approved user list with workspace roles.</li><li>Send setup steps to the org owner, not only the requester.</li><li>Close only after one test request works.</li></ol>
+<h3 style="margin-top:24px">Escalate when</h3>
+<ul><li>Records conflict on who the person or organisation is.</li><li>The customer asks for access beyond the approval.</li><li>Setup is right and it still fails.</li></ul>
+</div>
+<div class="card">
+<h3>Weekly quality check</h3>
+<p class="small" style="margin-bottom:14px">40 closed cases a week get a second review.</p>
+<ul class="checks"><li>The right blocker was named.</li><li>No promise beyond our authority.</li><li>A next step and a date were given.</li><li>Closed on confirmed use, not on reply sent.</li><li>Tagged with the root cause.</li></ul>
+<h3 style="margin-top:24px">Handover</h3>
+<p class="mut" style="font-size:16px">A named backup owner trains on these playbooks. A weekly note lists open escalations, owners, dates and rule changes, so the program runs when I'm out.</p>
+</div>
+</div>
+<h3 class="sub">Rules for the AI helper</h3>
+<table class="stack ai"><thead><tr><th>Risk</th><th>Examples</th><th>The AI</th><th>A person</th></tr></thead><tbody>
+<tr><td>Low</td><td>Setup steps, requirement reminders</td><td>Drafts the reply</td><td>Skims and sends</td></tr>
+<tr><td>Medium</td><td>Verification errors, user list gaps</td><td>Drafts and groups similar cases</td><td>Checks every draft</td></tr>
+<tr><td>High</td><td>Eligibility, appeals, identity</td><td>Summarises facts only, with no recommendation</td><td>Decides</td></tr>
+</tbody></table>
+<p class="fall mut">Fallback. If the AI is unsure or the records conflict, the case goes to a person with the reason attached.</p>
+<div class="proof"><b>Done before</b><span>Launched the Arabic Quality Initiative from scratch, raising defects found from 0% to 36%. Built Val, a GenAI assistant at Valeo Health, that cut reply time from 5 minutes to 20 seconds at 99% accuracy. Moved MENA certification to run on its own, without the global team.</span></div>
+</div></section>
+
+<style>
+.about{background:var(--ink);color:var(--bg)}
+.about .mut,.about .small{color:color-mix(in srgb,var(--bg) 68%,var(--ink))}
+.agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px)}
+.about p.body{font-size:18px;line-height:1.6;margin-top:20px}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.ev div{padding:16px 0;border-top:1px solid color-mix(in srgb,var(--bg) 22%,var(--ink))}
+.ev .k{font-size:13px;margin-bottom:4px}.ev p{font-size:15px;line-height:1.45}
+.about .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}.about .btn.ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,var(--ink))}
+.contact{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.mail{margin-top:12px}
+@media(max-width:820px){.agrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ev{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about" class="band about" data-page="fix"><div class="wrap agrid">
+<div>
+<h2>Why I built this</h2>
+<p class="body">For about five years at Amazon I ran Alexa skill certification. Developers applied, my team checked their skills against policy, and only approved ones reached customers. Trusted access is the same shape of problem, for far more capable technology.</p>
+<p class="body mut">I graduate from the INSEAD MBA this December. Before that, I led AI transformation work at Valeo Health in Dubai.</p>
+<div class="contact"><a class="btn" href="https://www.linkedin.com/in/viveksinghinsead/">LinkedIn</a><a class="btn ghost" href="mailto:vivek.singh26D@insead.edu">Email me</a></div>
+<p class="small mail">vivek.singh26D@insead.edu</p>
+</div>
+<div class="ev" id="ev"></div>
+</div></section>
+
+<style>
+.foot{padding:28px 0 40px;font-size:13px;color:var(--mut)}
+</style>
+<footer class="foot"><div class="wrap">Access Desk is an independent concept by Vivek Singh. It is not affiliated with or endorsed by OpenAI. All cases, names and numbers are made up for illustration.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const stages=[
+["Apply",8,"Customers pick the wrong path, individual or organisation, and start over.","Ask one routing question up front and send them down the right path."],
+["Eligibility review",12,"The use case is too vague, so reviews bounce back for more detail.","Show two good example answers right in the form."],
+["Verify identity",21,"ID checks fail or loop on some devices, sometimes before any document is read.","Tell technical errors apart from denials, and suggest a device that works."],
+["Decision",9,"A denial arrives with no clear next step.","Every notice says what to do next and whether an appeal is possible."],
+["Appeal",6,"Customers can't tell whether to appeal or reapply.","One appeal route with a stated response time."],
+["Provisioning",27,"Approved, but the project or workspace was never switched on.","Check setup automatically after approval and ping the org owner."],
+["Usable access",10,"Safety messages make customers think access failed.","A self-check that confirms access works, with what to expect."],
+["Later changes",7,"A plan or security change quietly removes access.","Warn before a change drops access, not after."]];
+let cur=5;
+const renderStages=()=>{
+ $('stages').innerHTML=stages.map((s,i)=>`<button class="stage" aria-pressed="${i===cur}" data-i="${i}"><span class="i">${i+1}</span><span><span class="nm">${esc(s[0])}</span><span class="meter"><span style="width:${(s[1]/27*100).toFixed(1)}%"></span></span></span><span class="pc">${s[1]}%</span></button>`).join('');
+ const s=stages[cur];
+ $('sdetail').innerHTML=`<div><p class="k">Stage ${cur+1} of 8</p><h3 style="font-size:24px">${esc(s[0])}</h3></div><div><p class="k">Share of contacts</p><p class="big">${s[1]}%</p></div><div><p class="k">Where it breaks</p><p>${esc(s[2])}</p></div><div><p class="k">The fix</p><p>${esc(s[3])}</p></div>`;
+};
+$('stages').addEventListener('click',e=>{const b=e.target.closest('.stage');if(!b)return;cur=+b.dataset.i;renderStages()});
+renderStages();
+
+const prio=[["Next step on every denial notice","Decision",3,4,1],["Error or denial, said plainly in verification","Verify identity",4,4,2],["Automatic setup check after approval","Provisioning",5,3,2],["Warning before access drops","Later changes",3,3,3],["Self-check for usable access","Usable access",3,2,3]]
+ .map(r=>[...r,r[2]*r[3]/r[4]]).sort((a,b)=>b[5]-a[5]);
+$('prio').innerHTML=prio.map((r,i)=>`<tr class="${i<3?'top':''}"><td>${esc(r[0])}${i<3?'<span class="tag">Top 3</span>':''}</td><td>${esc(r[1])}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td class="n">${r[5].toFixed(1)}</td></tr>`).join('');
+
+const cases=[
+{id:"c1",t:"Approved, still blocked",c:"Harbor Labs",p:"Organisation",d:6,
+ r:[["ok","Approval","Approved for the standard tier on 2 Dec."],["ok","Verification","Organisation intake complete."],["ok","Account","Owner account in good standing."],["ok","Workspace","12 users on the approved list."],["block","Provisioning","Access is not switched on for the team's project. Requests go to the default project, which isn't eligible."]],
+ b:"Setup, not approval. The right project was never switched on.",
+ me:[1,"Within my authority. I guide the org owner through setup. No decision needed."],
+ ai:["low","Drafted the reply and setup steps. I skim it and send."],
+ e:["Me, with the customer's org owner","Owner switches on access for the project and uses a key from it","Today. The change applies in about 15 minutes","A test request works from their project"],
+ m:"Hi Sam, your approval is active. The blocker is setup. Access is switched on per project, and your requests are going to your default project, which isn't eligible. Your org owner can turn it on for the right project in project settings. It applies in about 15 minutes. Then send one test request with a key from that project. Reply here once it works and I'll close this."},
+{id:"c2",t:"Verification keeps failing",c:"Dana K.",p:"Individual",d:9,
+ r:[["wait","Approval","Waiting on verification."],["block","Verification","6 attempts failed on Android. Each stopped at a precheck, before the document was read."],["ok","Account","Paid plan active. Security key registered."],["na","Workspace","Not needed for individual access."],["wait","Provisioning","Starts after approval."]],
+ b:"A technical failure, not a denial. She has never actually been reviewed.",
+ me:[0.5,"Partly mine. I route the error to the verification team and suggest a device that has worked for others. I can't override a result."],
+ ai:["medium","Grouped her case with 14 similar ones this week. I check the draft, since she is frustrated."],
+ e:["Verification engineering, with me tracking","Retry once on a different device. Engineering checks the precheck rule","Retry today. Engineering update in 3 working days","She is verified and reviewed, whatever the outcome"],
+ m:"Hi Dana, sorry for the trouble. Your attempts stopped at a technical check before your document was read, so this isn't a denial. Please try once more on a different device, as others have had success that way. I've also sent your case to the team that owns this check, and I'll update you by Friday either way."},
+{id:"c3",t:"Appeal after a denial",c:"Meridian Health security team",p:"Organisation",d:4,
+ r:[["block","Approval","Denied on 28 Nov. Use case too vague."],["ok","Verification","Organisation intake complete."],["ok","Account","In good standing."],["ok","Workspace","8 users listed."],["wait","Provisioning","On hold until a decision."]],
+ b:"An eligibility decision. They have now sent a clearer use case and proof they own the systems they test.",
+ me:[0,"Not my call. Appeals go to the policy reviewer. I package the evidence and own the handoff."],
+ ai:["high","Summarised the new evidence against the requirements. It does not recommend an outcome."],
+ e:["Policy reviewer decides. I own the handoff","Reviewer reads the summary next to the original denial","Decision within 5 working days","Decision sent. If approved, their project works"],
+ m:"Hi Priya, thanks for the extra detail on your use case and system ownership. Appeals are decided by our policy reviewers, not by support, so I've passed your full case to them. You'll hear back within five working days. If it's approved, I'll stay on it until your team's access actually works."},
+{id:"c4",t:"Access dropped after a security change",c:"Leo M.",p:"Individual",d:2,
+ r:[["ok","Approval","Approved in September."],["ok","Verification","Verified in September."],["block","Account","Advanced account security was switched off on 7 Dec."],["na","Workspace","Not needed for individual access."],["check","Provisioning","Access removed automatically."]],
+ b:"He no longer meets a standing requirement. Turning the setting back on won't restore access by itself.",
+ me:[1,"Within my authority to explain the requirement and the reapply path. Reapplying is still reviewed."],
+ ai:["low","Drafted the reply from the playbook. I check the dates before sending."],
+ e:["Customer, with me watching the reapply","Turn the setting back on, then reapply","Reapply today. Review in 2 to 3 days","Access restored and confirmed, or a clear decision"],
+ m:"Hi Leo, your account and chats are safe. Access was removed because advanced account security was turned off on 7 December, and it's a requirement for this program. Turning it back on is the first step, but it won't restore access by itself. After that, please reapply from the access page. I'll watch for it and confirm once you're back in."},
+{id:"c5",t:"Users missing from the workspace",c:"Northwind Bank",p:"Organisation",d:5,
+ r:[["ok","Approval","Approved for 25 named users."],["ok","Verification","Organisation intake complete."],["ok","Account","In good standing."],["check","Workspace","Only 11 of 25 users have the access role. The rest sit in a second workspace."],["check","Provisioning","Enabled on one workspace only."]],
+ b:"The approved user list and the workspace roles don't match.",
+ me:[1,"Within my authority to reconcile with the account team. Adding anyone outside the approved list needs a new review."],
+ ai:["medium","Compared the two user lists and flagged 14 gaps. I verify each one before sending."],
+ e:["Account team and their admin, with me coordinating","Admin gives the 14 missing users the role in the approved workspace","2 days. The admin is in another time zone","All 25 users confirm a working request"],
+ m:"Hi Ana, your approval covers all 25 users, but 14 of them sit in a second workspace without the access role. The list is attached. Your admin can assign the role in the approved workspace, and it applies within about 10 minutes. Anyone not on the approved list needs a separate review, so please flag new names to your account manager."},
+{id:"c6",t:"Records don't match",c:"Kestrel Labs",p:"Organisation",d:1,
+ r:[["ok","Approval","Approved for Kestrel Labs."],["block","Verification","The verified person isn't listed by the organisation."],["check","Account","Billing contact changed last week."],["ok","Workspace","6 users listed."],["wait","Provisioning","Paused while this is checked."]],
+ b:"A possible identity mismatch. It could be harmless, like a new hire, or a sign of misuse.",
+ me:[0,"Not my call. Identity conflicts go to the trust and safety lead. I pause setup and share the facts."],
+ ai:["high","Flagged the mismatch and stopped. No reply is drafted until a person decides."],
+ e:["Trust and safety lead decides","Lead reviews the records and asks the organisation to confirm the person","Review within 1 working day","Identity confirmed and access working, or access declined"],
+ m:""}];
+const lab={ok:"OK",check:"Check",block:"Blocked",wait:"Waiting",na:"Not needed"};
+const done={};let sel="c1";
+const renderCases=()=>{
+ $('clist').innerHTML=cases.map(c=>`<button class="cbtn" aria-pressed="${c.id===sel}" data-id="${c.id}"><span class="t">${esc(c.t)}</span><span class="c">${esc(c.c)}</span><span class="st">${done[c.id]?'Closed, confirmed':'Open '+c.d+(c.d===1?' day':' days')}</span></button>`).join('');
+ const c=cases.find(x=>x.id===sel);
+ const mine=c.me[0]===1?'Yes':c.me[0]===0?'No':'Partly';
+ $('cview').innerHTML=`<div class="chead"><div><h3>${esc(c.t)}</h3><p class="meta">${esc(c.c)} · ${esc(c.p)} · open ${c.d} ${c.d===1?'day':'days'}</p></div><span class="status ${done[c.id]?'done':''}">${done[c.id]?'Closed, customer confirmed':'Open'}</span></div>
+ <div class="recs">${c.r.map(r=>`<div class="rec"><span class="rn">${esc(r[1])}</span><span class="pill ${r[0]}">${lab[r[0]]}</span><span class="rt">${esc(r[2])}</span></div>`).join('')}</div>
+ <div class="box"><p class="k">The blocker</p><p class="blocker">${esc(c.b)}</p></div>
+ <div class="two"><div class="box"><p class="k">My call? ${mine}</p><p style="font-size:15px">${esc(c.me[1])}</p></div><div class="box"><p class="k">AI helper <span class="risk ${c.ai[0]}">${c.ai[0][0].toUpperCase()+c.ai[0].slice(1)} risk</span></p><p style="font-size:15px">${esc(c.ai[1])}</p></div></div>
+ <div class="box"><p class="k" style="margin-bottom:12px">Escalation plan</p><dl class="esc"><dt>Owner</dt><dd>${esc(c.e[0])}</dd><dt>Next step</dt><dd>${esc(c.e[1])}</dd><dt>By when</dt><dd>${esc(c.e[2])}</dd><dt>Closes when</dt><dd>${esc(c.e[3])}</dd></dl></div>
+ <div><p class="small" style="margin-bottom:8px">Draft reply</p><div class="reply ${c.m?'':'none'}">${c.m?esc(c.m):'No reply drafted. Waiting on the trust and safety lead.'}</div></div>
+ <div class="racts"><button class="btn" id="conf" ${c.m?'':'disabled'}>${done[c.id]?'Reopen case':(c.m?'Customer confirms it works':'Waiting on a human decision')}</button>${c.m?'<button class="btn ghost" id="copy">Copy reply</button>':''}</div>`;
+};
+$('clist').addEventListener('click',e=>{const b=e.target.closest('.cbtn');if(!b)return;sel=b.dataset.id;renderCases();if(innerWidth<=820)$('cview').scrollIntoView({block:'start'})});
+$('cview').addEventListener('click',async e=>{
+ if(e.target.id==='conf'){done[sel]=!done[sel];renderCases()}
+ if(e.target.id==='copy'){const b=e.target;try{await navigator.clipboard.writeText(cases.find(x=>x.id===sel).m);b.textContent='Copied'}catch(_){b.textContent='Select the text to copy'}setTimeout(()=>{b.textContent='Copy reply'},1800)}
+});
+renderCases();
+
+const kpis=[["Days to usable access","6.5","2.1"],["Repeat contacts per case","2.4","1.3"],["Manual touches per case","5","2"],["Days to close the ticket","1.2","1.0"]];
+$('kpis').innerHTML=kpis.map(k=>`<div class="kpi"><p class="k">${esc(k[0])}</p><p class="v"><s>${k[1]}</s>${k[2]}</p></div>`).join('');
+
+const ua=[6.8,6.5,6.9,6.4,3.8,2.9,2.3,2.1],tc=[1.3,1.2,1.2,1.3,1.1,1.0,1.0,1.0];
+const svg=$('chart');
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const narrow=W<520,L=narrow?28:36,R=8,T=26,B=28,iw=W-L-R,ih=H-T-B;
+ const x=i=>L+iw*i/7,y=v=>T+ih*(1-v/8);
+ let g='';
+ for(const v of (narrow?[0,4,8]:[0,2,4,6,8]))g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text class="tx" x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+ ua.forEach((_,i)=>{if(!narrow||[0,4,7].includes(i))g+=`<text class="tx" x="${x(i)}" y="${H-6}" text-anchor="middle">W${i+1}</text>`});
+ const mx=x(3.5);g+=`<line class="mk" x1="${mx}" x2="${mx}" y1="${T-6}" y2="${T+ih}"/><text class="mt" x="${mx+6}" y="${T-10}">Fix ships</text>`;
+ const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
+ g+=`<path class="tc" d="${path(tc)}"/><path class="ua" d="${path(ua)}"/>`;
+ g+=ua.map((v,i)=>`<circle class="dot" cx="${x(i)}" cy="${y(v)}" r="3.5"/>`).join('');
+ svg.innerHTML=g;
+};
+const ro=new ResizeObserver(draw);ro.observe($('fig'));draw();
+
+const ev=[["Own the workflow","Built Alexa's certification function for the Netherlands and Belgium from scratch."],["Investigate cases","Ran the 12-person MENA skill certification team."],["Drive escalations","Caught 56 Alexa+ launch blockers with LLM monitoring and drove each to resolution."],["Turn patterns into fixes","Automated AVS testing, cutting handling time 82%, or 1,040 hours a year."],["Build playbooks and training","Arabic Quality Initiative raised defects found from 0% to 36%."],["Measure decision quality","Designed a sampling method adopted by global audit teams. Defects found rose from 3% to 15%."],["AI with human review","Val, a GenAI assistant, cut reply time from 5 minutes to 20 seconds at 99% accuracy."],["Keep it running without me","Moved MENA certification to run on its own, without the global team."]];
+$('ev').innerHTML=ev.map(e=>`<div><p class="k mut">${esc(e[0])}</p><p>${esc(e[1])}</p></div>`).join('');
+
+const route={top:'overview',overview:'overview',journey:'overview',desk:'desk',cases:'desk',fix:'fix','fix-top':'fix',playbook:'fix',about:'fix'};
+const names={overview:'Overview',desk:'Case desk',fix:'Fix and scale'};
+const go=()=>{
+ const h=location.hash.slice(1),pg=route[h]||'overview';
+ document.querySelectorAll('[data-page]').forEach(x=>{x.hidden=x.dataset.page!==pg});
+ document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href').slice(1)===pg)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title='Access Desk · '+names[pg];
+ const el=h&&h!==pg&&h!=='top'?document.getElementById(h):null;
+ requestAnimationFrame(()=>{if(el)el.scrollIntoView({behavior:'instant',block:'start'});else window.scrollTo({top:0,behavior:'instant'});draw()});
+};
+addEventListener('hashchange',go);go();
+}
+</script>
+</body>
+</html>
